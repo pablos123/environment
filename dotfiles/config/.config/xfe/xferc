@@ -169,7 +169,7 @@ txtviewer=xfwrite -r
 audioplayer=mpv
 xterm=/usr/local/bin/st
 pdfviewer=zathura
-imgviewer=sxiv
+imgviewer=nsxiv
 txteditor=xfwrite
 videoplayer=mpv
 

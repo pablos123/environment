@@ -58,7 +58,7 @@ declare -ra APT_PACKAGES=(
     zathura-ps
     zathura-cb
     ffmpeg
-    sxiv
+    nsxiv
     mpv
     imagemagick
     zip
