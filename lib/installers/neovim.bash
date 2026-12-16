@@ -5,25 +5,25 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands git make sudo
+require_commands curl jq sha256sum sudo tar
 
-declare -r NEOVIM_REPO_URL="https://github.com/neovim/neovim"
-declare -r NEOVIM_PATH="${HOME}/.base_repos/neovim"
+declare -r NEOVIM_RELEASE_URL="https://api.github.com/repos/neovim/neovim/releases/tags/nightly"
+declare -r NEOVIM_ASSET="nvim-linux-x86_64.tar.gz"
+declare -r NEOVIM_PREFIX="/usr/local"
+declare -r NEOVIM_BIN="${NEOVIM_PREFIX}/bin/nvim"
 
-declare -ra DEPENDENCIES=(
-    ninja-build
-    gettext
-    libtool
-    libtool-bin
-    autoconf
-    automake
-    cmake
-    g++
-    pkg-config
-    unzip
-    curl
-    doxygen
-)
+declare TMP_DIR=""
+
+function cleanup {
+    if [[ -n "${TMP_DIR}" ]]; then
+        rm --recursive --force "${TMP_DIR}"
+    fi
+}
+
+function installed_version {
+    [[ -x "${NEOVIM_BIN}" ]] || return 0
+    "${NEOVIM_BIN}" --version | sed --quiet '1s/^NVIM //p'
+}
 
 function main {
     local force
@@ -31,26 +31,41 @@ function main {
 
     log "Checking Neovim version"
 
-    git_clone_pull_repo "${NEOVIM_REPO_URL}" "${NEOVIM_PATH}" true "Neovim"
-
-    # shellcheck disable=SC2154  # set by git_clone_pull_repo above
-    if [[ "${force}" == "false" && "${GIT_REPO_CHANGED}" == "false" ]] && command -v nvim >/dev/null; then
-        log "Neovim already at latest version, skipping (use --force to reinstall)"
+    local release
+    release="$(curl --fail --no-progress-meter --location "${NEOVIM_RELEASE_URL}" || true)"
+    if [[ -z "${release}" ]]; then
+        warn "Could not determine latest Neovim nightly, skipping"
         return 0
     fi
 
-    log "Installing Neovim dependencies"
-    sudo apt install --yes "${DEPENDENCIES[@]}" >/dev/null
+    local latest url digest
+    latest="$(jq --raw-output '.body | capture("NVIM (?<version>\\S+)").version' <<<"${release}")"
+    url="$(jq --raw-output --arg name "${NEOVIM_ASSET}" '.assets[] | select(.name == $name).browser_download_url' <<<"${release}")"
+    digest="$(jq --raw-output --arg name "${NEOVIM_ASSET}" '.assets[] | select(.name == $name).digest' <<<"${release}")"
+    [[ -n "${latest}" && -n "${url}" && "${digest}" == sha256:* ]] || die "unexpected Neovim nightly release metadata"
 
-    log "Cleaning Neovim build artifacts"
-    cd "${NEOVIM_PATH}"
-    sudo rm --recursive --force .deps build 2>/dev/null || true
+    local installed
+    installed="$(installed_version)"
+    if [[ "${force}" == "false" && "${installed}" == "${latest}" ]]; then
+        log "Neovim ${latest} already at latest version, skipping (use --force to reinstall)"
+        return 0
+    fi
 
-    log "Building Neovim from source"
-    make_build_install "${NEOVIM_PATH}" "CMAKE_BUILD_TYPE=RelWithDebInfo"
+    log "Downloading Neovim ${latest}"
+    TMP_DIR="$(mktemp --directory)"
+    local tarball="${TMP_DIR}/${NEOVIM_ASSET}"
+    curl --fail --no-progress-meter --location --output "${tarball}" "${url}"
+    sha256sum --check --status <<<"${digest#sha256:}  ${tarball}" || die "Neovim checksum mismatch"
+
+    log "Installing Neovim ${latest}"
+    # Remove the old runtime and parsers so files dropped upstream don't linger
+    sudo rm --recursive --force "${NEOVIM_PREFIX}/share/nvim/runtime" "${NEOVIM_PREFIX}/lib/nvim"
+    sudo tar --extract --gzip --file "${tarball}" --directory "${NEOVIM_PREFIX}" \
+        --strip-components 1 --no-same-owner --no-overwrite-dir
 
     log "Verifying Neovim installation"
-    command -v nvim >/dev/null || die "nvim not found after installation"
+    installed="$(installed_version)"
+    [[ "${installed}" == "${latest}" ]] || die "expected Neovim ${latest}, found ${installed:-none}"
 }
 
 main "$@"
