@@ -5,6 +5,7 @@ shopt -s inherit_errexit
 
 declare -r ENVIRONMENT_REPO_URL="git@github.com:pablos123/environment.git"
 declare -r WALLPAPERS_REPO_URL="git@github.com:pablos123/wallpapers.git"
+declare -r WALLPAPERS_LINK="${HOME}/images/wallpapers-current"
 declare -r ENVIRONMENT_DIR="${HOME}/environment"
 declare -r INSTALLERS_DIR="${ENVIRONMENT_DIR}/lib/installers"
 declare -r RELOAD_SCRIPT="${ENVIRONMENT_DIR}/bin/reload-environment"
@@ -54,6 +55,11 @@ function main {
 
     log "Ensuring base directory structure"
     mkdir --parents "${NEEDED_DIRECTORIES[@]}" >/dev/null
+
+    if [[ ! -e "${WALLPAPERS_LINK}" ]]; then
+        log "Linking the current wallpapers"
+        ln --symbolic wallpapers/leaves "${WALLPAPERS_LINK}"
+    fi
 
     log "Asking for sudo password"
     sudo --validate

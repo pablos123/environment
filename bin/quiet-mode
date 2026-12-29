@@ -5,21 +5,10 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands dunstctl yad
-
-declare -r QUIET_MODE_ICON="${HOME}/environment/assets/nonotif.png"
+require_commands noctalia
 
 function main {
-    dunstctl set-paused toggle
-
-    local paused
-    paused="$(dunstctl is-paused)"
-
-    if [[ "${paused}" == "true" ]]; then
-        bash -c "exec -a quiet_mode_icon yad --notification --image='${QUIET_MODE_ICON}' --listen --text='Quiet mode on' --no-middle &"
-    else
-        pkill --full quiet_mode_icon || true
-    fi
+    noctalia msg notification-dnd-toggle
 }
 
 main "$@"

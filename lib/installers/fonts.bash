@@ -13,6 +13,7 @@ declare -ra FONTS=(
     Lilex
     Iosevka
     ZedMono
+    GeistMono
 )
 
 declare -r FONTS_DIR="${HOME}/.local/share/fonts"

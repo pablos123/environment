@@ -30,6 +30,12 @@ declare -ra APT_PACKAGES=(
     i3lock
     rofi
     polybar
+    sway
+    xwayland
+    xdg-desktop-portal-wlr
+    wl-clipboard
+    grim
+    slurp
     vim
     duf
     jq

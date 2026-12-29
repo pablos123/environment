@@ -1,0 +1,21 @@
+include ~/.config/sway/config
+
+corner_radius 10
+smart_corner_radius enable
+
+default_dim_inactive 0.08
+
+shadows enable
+shadow_blur_radius 20
+shadow_color #0000007F
+shadow_inactive_color #00000040
+shadow_offset 0 4
+
+blur enable
+blur_passes 2
+blur_radius 4
+
+layer_effects "noctalia-bar-default" {
+    blur enable
+    blur_ignore_transparent enable
+}

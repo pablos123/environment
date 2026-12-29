@@ -29,6 +29,18 @@ declare -ra CACHE_FILES=(
     "${HOME}/dmenu_cache"
 )
 
+function reload_session {
+    if [[ -n "${SWAYSOCK:-}" ]]; then
+        swaymsg reload
+        noctalia msg config-reload
+        return 0
+    fi
+
+    systemctl --user restart picom.service dunst.service
+    # i3 restart re-runs 'exec_always open-bar', which quits polybar itself.
+    i3-msg restart
+}
+
 function main {
     rm --recursive --force "${FILES_TO_REMOVE[@]}"
 
@@ -57,11 +69,9 @@ function main {
 
     {
         fc-cache --really-force
-        systemctl --user restart picom.service dunst.service
         # kitty has no remote control enabled; SIGUSR1 makes it reload its config.
         pkill --uid "${UID}" --exact --signal SIGUSR1 kitty || true
-        # i3 restart re-runs 'exec_always open-bar', which quits polybar itself.
-        i3-msg restart
+        reload_session
     } >/dev/null || true
 }
 

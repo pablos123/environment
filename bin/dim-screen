@@ -5,20 +5,21 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands redshift notify-send
+require_commands noctalia
 
 declare -ri DIM_COLOR_TEMP=4000
-declare -r DIM_BRIGHTNESS=0.6
+declare -r DIM_BRIGHTNESS="60%"
 
 function main {
     local mode="${1:-}"
     if [[ "${mode}" == "night" ]]; then
-        redshift -O "${DIM_COLOR_TEMP}" -b "${DIM_BRIGHTNESS}" >/dev/null 2>&1
+        noctalia msg nightlight-enable
+        noctalia msg nightlight-temperature-set "${DIM_COLOR_TEMP}"
+        noctalia msg brightness-set all "${DIM_BRIGHTNESS}"
     else
-        redshift -x >/dev/null 2>&1
+        noctalia msg nightlight-disable
+        noctalia msg brightness-set all 100%
     fi
-
-    notify-send "Brightness adjusted!"
 }
 
 main "$@"

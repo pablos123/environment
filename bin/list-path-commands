@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+shopt -s inherit_errexit
+
+source "${HOME}/environment/lib/helpers.bash"
+
+require_commands find sort
+
+function main {
+    local -a directories
+    IFS=: read -r -a directories <<<"${PATH}"
+
+    local directory
+    for directory in "${directories[@]}"; do
+        [[ -d "${directory}" ]] || continue
+        find -L "${directory}" -maxdepth 1 -type f -executable \
+            -printf '%f\n' 2>/dev/null || true
+    done | sort --unique
+}
+
+main "$@"

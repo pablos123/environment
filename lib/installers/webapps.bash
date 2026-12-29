@@ -40,17 +40,9 @@ set -Eeuo pipefail
 shopt -s inherit_errexit
 
 function main {
-    local -a chrome_window_ids
-    mapfile -t chrome_window_ids < <(xdotool search --class "Google-chrome")
-
-    local id
-    for id in "\${chrome_window_ids[@]}"; do
-        local instance_name
-        instance_name="\$(xprop -id "\${id}" | grep WM_CLASS | awk '{ print \$3 }' | tr --delete ' \n",')"
-        if [[ "${app_instance}" == "\${instance_name}" ]]; then
-            return 0
-        fi
-    done
+    if swaymsg '[app_id="^chrome-${app_instance}__"] focus' &>/dev/null; then
+        return 0
+    fi
 
     chrome --app="${app_url}"
 }

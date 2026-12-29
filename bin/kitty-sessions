@@ -5,7 +5,7 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands kitty rofi zenity grep
+require_commands kitty noctalia zenity grep
 
 declare -r USER_SESSIONS_DIR="${HOME}/.config/kitty/sessions"
 declare -r WORK_SESSIONS_DIR="${HOME}/repos/work/kitty-sessions"
@@ -32,7 +32,7 @@ function collect_sessions {
 }
 
 function pick_session {
-    printf '%s\n' "${!SESSIONS[@]}" | sort | rofi -dmenu -i -p 'session'
+    printf '%s\n' "${!SESSIONS[@]}" | sort | noctalia dmenu --prompt 'session'
 }
 
 function prompt_sudo_password {

@@ -311,7 +311,13 @@ create_autocmd('BufWritePre', {
 })
 
 -- Colorscheme
-require('mini.hues').setup { background = '#1a1a2e', foreground = '#d1d1e0' }
+local function apply_colors()
+    local found, colors = pcall(dofile, vim.fn.expand('~/.cache/theme/nvim.lua'))
+    if not found then colors = { background = '#1a1a2e', foreground = '#d1d1e0' } end
+    require('mini.hues').setup(colors)
+end
+apply_colors()
+create_autocmd('Signal', { pattern = 'SIGUSR1', callback = vim.schedule_wrap(apply_colors) })
 
 -------------------------------------------------------------------------------
 -- LSP

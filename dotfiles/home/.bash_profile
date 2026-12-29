@@ -26,6 +26,6 @@ fi
 
 export PATH
 
-if [[ "$(tty)" == "/dev/tty1" && -z "${DISPLAY}" ]] && command -v startx >/dev/null; then
-    startx
+if [[ "$(tty)" == "/dev/tty1" && -z "${DISPLAY}${WAYLAND_DISPLAY}" ]] && command -v start-sway >/dev/null; then
+    start-sway 2>"${HOME}/.cache/sway.log"
 fi

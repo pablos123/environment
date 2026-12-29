@@ -5,26 +5,17 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands flameshot zbarimg xclip notify-send
-
-TMP_FILE="$(mktemp --suffix=.png)"
-declare -r TMP_FILE
-
-function cleanup {
-    rm --force "${TMP_FILE}"
-}
+require_commands slurp grim zbarimg wl-copy notify-send
 
 function main {
-    flameshot gui --path "${TMP_FILE}" >/dev/null 2>&1 || return 0
+    local region
+    region="$(slurp)" || return 0
 
     local qr_content
-    qr_content="$(zbarimg --raw --quiet "${TMP_FILE}")" || return 0
+    qr_content="$(grim -g "${region}" - | zbarimg --raw --quiet -)" || return 0
 
-    printf '%s' "${qr_content}" | xclip
-
-    if [[ -n "${qr_content}" ]]; then
-        notify-send "${qr_content}"
-    fi
+    printf '%s' "${qr_content}" | wl-copy --primary
+    notify-send "${qr_content}"
 }
 
 main "$@"

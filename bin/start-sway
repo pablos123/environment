@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+shopt -s inherit_errexit
+
+source "${HOME}/environment/lib/helpers.bash"
+
+require_commands systemctl pgrep sway noctalia
+
+declare -r RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/${UID}}"
+declare -r DROP_IN_DIR="${RUNTIME_DIR}/systemd/user/x-session.target.d"
+declare -r DROP_IN="${DROP_IN_DIR}/x11-only.conf"
+declare -r SWAYFX="${HOME}/.local/opt/swayfx/bin/sway"
+declare -r SWAYFX_CONFIG="${HOME}/.config/sway/config-fx"
+
+declare -ra PORTAL_SERVICES=(
+    xdg-desktop-portal.service
+    xdg-desktop-portal-gtk.service
+    xdg-desktop-portal-wlr.service
+)
+
+declare -i SESSION_PREPARED=0
+
+# Portals keep the session type they started with; D-Bus restarts them on demand.
+function stop_portals {
+    systemctl --user stop "${PORTAL_SERVICES[@]}" || true
+}
+
+function cleanup {
+    ((SESSION_PREPARED)) || return 0
+
+    rm --force "${DROP_IN}"
+    stop_portals
+    systemctl --user unset-environment \
+        WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_SESSION_TYPE || true
+    systemctl --user daemon-reload || true
+}
+
+function prepare_session {
+    systemctl --user stop x-session.target
+    stop_portals
+    systemctl --user unset-environment DISPLAY XAUTHORITY
+    systemctl --user set-environment XDG_SESSION_TYPE=wayland
+
+    # D-Bus starts dunst on demand, which would pull in every X11 service.
+    mkdir --parents "${DROP_IN_DIR}"
+    printf '[Unit]\nConditionEnvironment=XDG_SESSION_TYPE=x11\n' >"${DROP_IN}"
+    systemctl --user daemon-reload
+}
+
+function main {
+    local -a sway_command=(sway)
+    case "${1:-}" in
+        "")
+            if [[ -x "${SWAYFX}" ]]; then
+                sway_command=("${SWAYFX}" --config "${SWAYFX_CONFIG}")
+            fi
+            ;;
+        --plain) ;;
+        *)
+            die "usage: start-sway [--plain]"
+            ;;
+    esac
+
+    if [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] ||
+        pgrep --uid "${UID}" --exact i3 >/dev/null; then
+        die "a graphical session is already running"
+    fi
+
+    SESSION_PREPARED=1
+    prepare_session
+
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=${RUNTIME_DIR}/bus"
+    export XDG_CURRENT_DESKTOP=sway
+    export XDG_SESSION_DESKTOP=sway
+    export XDG_SESSION_TYPE=wayland
+
+    "${sway_command[@]}"
+}
+
+main "$@"

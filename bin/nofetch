@@ -35,9 +35,8 @@ function mem_info {
     free --human | awk '/^Mem/ {print $1" "$2}'
 }
 
-function wmctrl_info {
-    command -v wmctrl >/dev/null || return 0
-    wmctrl -m 2>/dev/null | awk '/^Name/ {print "WM Name: "$2}'
+function desktop_info {
+    printf 'Desktop: %s\n' "${XDG_CURRENT_DESKTOP:-none}"
 }
 
 function get_info {
@@ -48,7 +47,7 @@ function get_info {
         cpu_info
         lsb_info
         mem_info
-        wmctrl_info
+        desktop_info
     )
 
     local collector

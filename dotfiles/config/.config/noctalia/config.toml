@@ -1,0 +1,98 @@
+[shell]
+setup_wizard_enabled = false
+telemetry_enabled = false
+font_family = "GeistMono Nerd Font"
+
+[shell.animation]
+enabled = false
+
+[shell.panel]
+transparency_mode = "solid"
+control_center_placement = "floating"
+wallpaper_placement = "floating"
+session_placement = "floating"
+shadow = false
+
+[shell.screenshot]
+directory = "~/images/screenshots"
+filename_pattern = "%Y-%m-%d_%H-%M"
+append_mode_suffix = false
+
+[shell.launcher]
+layout = "simple"
+categories = false
+compact = true
+show_icons = false
+show_app_origin_indicator = false
+
+# "sh -lc" resets PATH, so both commands go through login bash.
+[shell.launcher.dmenu.entry.path]
+label = "Commands"
+command = "bash -lc list-path-commands"
+exec = "bash -lc {selection}"
+prefix = "run"
+global = true
+
+[notification]
+background_opacity = 1.0
+
+[osd]
+background_opacity = 1.0
+
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+terminal_colors = "standard"
+
+[theme.templates]
+enable_builtin_templates = false
+
+[theme.templates.user.kitty]
+input_path = "/usr/share/noctalia/assets/templates/kitty/kitty.conf"
+output_path = "$XDG_CACHE_HOME/theme/kitty.conf"
+post_hook = "pkill -USR1 -x kitty || true"
+
+[theme.templates.user.nvim]
+input_path = "templates/nvim.lua"
+output_path = "$XDG_CACHE_HOME/theme/nvim.lua"
+post_hook = "pkill -USR1 -x nvim || true"
+
+[theme.templates.user.sway]
+input_path = "templates/sway"
+output_path = "$XDG_CACHE_HOME/theme/sway"
+post_hook = "swaymsg \"$(cat ~/.cache/theme/sway)\""
+
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "bottom"
+thickness = 30
+margin_edge = 5
+margin_ends = "2%"
+concave_edge_corners = false
+reserve_space = true
+background_opacity = 0.85
+shadow = false
+start = ["workspaces"]
+center = ["clock"]
+end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
+
+[wallpaper]
+enabled = true
+directory = "~/images/wallpapers-current"
+fill_mode = "crop"
+transition = ["fade"]
+transition_duration = 2000
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 1800
+order = "random"
+
+[keybinds]
+up = ["up", "ctrl+p"]
+down = ["down", "ctrl+n"]
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
