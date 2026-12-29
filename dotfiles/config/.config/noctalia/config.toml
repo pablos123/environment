@@ -35,10 +35,10 @@ label = "Commands"
 command = "bash -lc list-path-commands"
 exec = "bash -lc {selection}"
 prefix = "run"
-global = true
 
 [notification]
 background_opacity = 1.0
+show_actions = false
 filter_order = ["expire"]
 
 [notification.filter.expire]
@@ -133,3 +133,6 @@ title_scroll = "always"
 min_length = 220
 max_length = 220
 hide_when_no_media = true
+
+[widget.tray]
+colorize_icons = true

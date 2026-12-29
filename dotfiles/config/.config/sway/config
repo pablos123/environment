@@ -77,7 +77,7 @@ exec sleep 6 && open-browser
 
 bindsym $mod+Return exec kitty
 bindsym $mod+p exec noctalia msg screenshot-region
-bindsym $mod+o exec noctalia msg panel-toggle launcher
+bindsym $mod+o exec noctalia msg panel-toggle launcher "/run "
 bindsym $mod+n exec noctalia msg panel-toggle control-center
 bindsym $mod+m exec noctalia msg panel-toggle control-center media
 bindsym $mod+Shift+w exec noctalia msg wallpaper-next
