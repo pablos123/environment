@@ -38,13 +38,20 @@ exec = "bash -lc {selection}"
 prefix = "run"
 
 [notification]
-background_opacity = 1.0
+background_opacity = 0.85
 show_actions = false
-filter_order = ["expire"]
+show_progress_bar = false
+position = "bottom_right"
+layer = "top"
+follow_focused_output = true
+max_visible = 2
+history_retention_hours = 24
+filter_order = ["quiet"]
 
-[notification.filter.expire]
+[notification.filter.quiet]
 enabled = true
 match_content = ".*"
+play_sound = false
 allow_permanent = false
 
 [osd]
@@ -165,3 +172,6 @@ right = "media toggle"
 
 [widget.tray]
 colorize_icons = true
+
+[widget.notifications]
+hide_when_no_unread = true
