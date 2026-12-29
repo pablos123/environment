@@ -41,7 +41,9 @@ function main {
     # Prefer the dark GTK theme for apps like zenity. libglib2.0-bin
     # provides gsettings; it ships with Debian by default.
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface icon-theme 'Adwaita'
+    gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'
+    gsettings set org.gnome.desktop.interface cursor-size 24
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
     {

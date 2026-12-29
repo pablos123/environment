@@ -30,7 +30,8 @@ function cleanup {
     systemctl --user stop x-session.target || true
     stop_portals
     systemctl --user unset-environment \
-        WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_SESSION_TYPE || true
+        WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_SESSION_TYPE \
+        XCURSOR_THEME XCURSOR_SIZE QT_QPA_PLATFORM || true
 }
 
 function main {
@@ -58,6 +59,9 @@ function main {
     export XDG_CURRENT_DESKTOP=sway
     export XDG_SESSION_DESKTOP=sway
     export XDG_SESSION_TYPE=wayland
+    export XCURSOR_THEME=Adwaita
+    export XCURSOR_SIZE=24
+    export QT_QPA_PLATFORM=wayland
 
     "${sway_command[@]}"
 }

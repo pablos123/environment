@@ -153,6 +153,8 @@ input type:keyboard {
     repeat_rate 50
 }
 
+seat * xcursor_theme "Adwaita" 24
+
 output $lg mode 1920x1080 position 1920 0
 output $philips mode 1920x1080 position 1920 0
 output $tv mode 3840x2160@30Hz position 0 0

@@ -146,12 +146,3 @@ fi
 if [[ -f "${HOME}/.ghcup/env" ]]; then
     source "${HOME}/.ghcup/env"
 fi
-
-if [[ -d "${HOME}/go/bin" ]]; then
-    export PATH="${HOME}/go/bin:${PATH}"
-fi
-
-# Home bin must win over /usr/bin: it holds wrappers that shadow real binaries.
-if [[ -d "${HOME}/bin" ]]; then
-    export PATH="${HOME}/bin:${PATH}"
-fi
