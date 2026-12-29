@@ -73,49 +73,6 @@ function on_exit {
     fi
 }
 
-function kill_and_wait {
-    local process_name="${1}"
-    killall "${process_name}" || true
-    while pgrep --uid "${UID}" --exact "${process_name}" >/dev/null; do
-        sleep 0.3
-    done
-}
-
-declare -ri QUIT_TIMEOUT_TICKS=10
-
-# A process that ignores the quit command (e.g. hung) is killed after the timeout.
-function quit_and_wait {
-    local quit_cmd="${1}"
-    local process_name="${2}"
-    # shellcheck disable=SC2086  # quit_cmd is a command line; splitting is intended
-    timeout 3 ${quit_cmd} || true
-    local -i ticks=0
-    while pgrep --uid "${UID}" --exact "${process_name}" >/dev/null; do
-        if ((ticks++ >= QUIT_TIMEOUT_TICKS)); then
-            pkill --uid "${UID}" --exact --signal SIGKILL "${process_name}" || true
-        fi
-        sleep 0.3
-    done
-}
-
-declare -ri APPLET_X_GAP=16
-declare -ri APPLET_Y_GAP=42
-
-function calculate_applet_position {
-    local x_size="${1:-}"
-    local y_size="${2:-}"
-    if [[ -z "${x_size}" || ! "${x_size}" =~ ^[0-9]+$ || -z "${y_size}" || ! "${y_size}" =~ ^[0-9]+$ ]]; then
-        return 1
-    fi
-
-    # geometry: x y offset_x offset_y
-    local -a geometry
-    # shellcheck disable=SC2020  # tr 'x+' maps two chars to newlines, not a word pattern
-    mapfile -t geometry < <(xrandr | grep 'connected primary' | awk '{print $4}' | tr x+ '\n\n')
-
-    echo "$((geometry[0] - x_size - APPLET_X_GAP + geometry[2]))" "$((geometry[1] - y_size - APPLET_Y_GAP + geometry[3]))"
-}
-
 # Set by git_clone_pull_repo: "true" when the repo was cloned or received new commits
 # shellcheck disable=SC2034  # consumed by sourcing installer scripts
 declare GIT_REPO_CHANGED=true
@@ -171,23 +128,6 @@ function parse_force_flag {
     else
         echo false
     fi
-}
-
-function make_build_install {
-    local build_dir="$1"
-    cd "${build_dir}" || return 1
-
-    local make_arg="${2:-}"
-
-    {
-        sudo make clean 2>/dev/null || true
-        if [[ -n "${make_arg}" ]]; then
-            make "${make_arg}"
-        else
-            make
-        fi
-        sudo make install
-    } >/dev/null
 }
 
 trap on_error ERR SIGINT SIGTERM

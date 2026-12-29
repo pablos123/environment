@@ -109,8 +109,6 @@ alias weather='curl wttr.in/rosario'
 alias calendar_fact='calendar | head --lines=1 | cowsay -f duck | lolcat'
 alias tree='tree --dirsfirst --gitignore --classify --color=always -A'
 alias tre='tree'
-alias sxiv='nsxiv'
-alias xfe='(xfe . &>/dev/null) & disown'
 alias ssh='TERM=xterm-256color ssh'
 
 if [[ -f "${HOME}/.bashrc_custom" ]]; then

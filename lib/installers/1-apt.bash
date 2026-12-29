@@ -8,28 +8,18 @@ source "${HOME}/environment/lib/helpers.bash"
 require_commands sudo apt
 
 declare -ra APT_PACKAGES=(
-    xorg
     build-essential
     pipewire-audio
     pulseaudio-utils
     pavucontrol
     network-manager
-    network-manager-gnome
-    dbus-x11
     bluetooth
     bluez
     bluez-firmware
     firmware-iwlwifi
-    blueman
-    x11-xserver-utils
-    autorandr
     xdg-utils
     xdg-desktop-portal
     xdg-desktop-portal-gtk
-    i3-wm
-    i3lock
-    rofi
-    polybar
     sway
     xwayland
     xdg-desktop-portal-wlr
@@ -64,7 +54,7 @@ declare -ra APT_PACKAGES=(
     zathura-ps
     zathura-cb
     ffmpeg
-    nsxiv
+    imv
     mpv
     imagemagick
     zip
@@ -73,29 +63,20 @@ declare -ra APT_PACKAGES=(
     7zip
     tar
     img2pdf
-    flameshot
     zbar-tools
-    scrot
-    hsetroot
     cowsay
     lolcat
     calendar
     fortune-mod
     espeak
-    wmctrl
-    xdotool
-    xclip
-    xsel
-    xfe
+    thunar
     pkexec
     inotify-tools
     libnotify-bin
     luarocks
-    yad
     keepassxc
     gnome-keyring
     libpam-gnome-keyring
-    picom
     bash-completion
     curl
     zenity
@@ -105,9 +86,7 @@ declare -ra APT_PACKAGES=(
     pandoc
     meld
     aria2
-    redshift
     tmux
-    brightnessctl
     inxi
     eza
     thunderbird
@@ -118,6 +97,16 @@ declare -ra APT_PACKAGES=(
     sshfs
     keyd
     shfmt
+)
+
+declare -ra IMAGE_TYPES=(
+    image/avif
+    image/gif
+    image/jpeg
+    image/png
+    image/svg+xml
+    image/tiff
+    image/webp
 )
 
 function main {
@@ -136,8 +125,9 @@ function main {
         ln --symbolic --force "${fdfind_path}" "${HOME}/.local/bin/fd"
     fi
 
-    # autorandr systemd drop-ins live in 2-system.bash with the rest of the
-    # system-wide config.
+    log "Setting default applications"
+    xdg-mime default thunar.desktop inode/directory
+    xdg-mime default imv-dir.desktop "${IMAGE_TYPES[@]}"
 }
 
 main "$@"

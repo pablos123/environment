@@ -60,9 +60,6 @@ for_window [app_id="(?i)^chrome-excalidraw\.com__"] move container to workspace 
 for_window [class="(?i)dbeaver"] move container to workspace 6
 for_window [app_id="(?i)dbeaver"] move container to workspace 6
 
-for_window [class="(?i)steam"] move container to workspace 7
-for_window [app_id="(?i)steam"] move container to workspace 7
-
 for_window [instance="(?i)open.spotify.com"] move container to workspace 9
 for_window [app_id="(?i)^chrome-open\.spotify\.com__"] move container to workspace 9
 for_window [instance="(?i)music.youtube.com"] move container to workspace 9
@@ -70,20 +67,19 @@ for_window [app_id="(?i)^chrome-music\.youtube\.com__"] move container to worksp
 for_window [instance="(?i)tidal.com"] move container to workspace 9
 for_window [app_id="(?i)^chrome-tidal\.com__"] move container to workspace 9
 
-for_window [class="(?i)xfe"] floating enable sticky enable focus
-for_window [app_id="(?i)xfe"] floating enable sticky enable focus
-for_window [class="(?i)pavucontrol"] floating enable sticky enable focus
-for_window [app_id="(?i)pavucontrol"] floating enable sticky enable focus
-for_window [class="(?i)yad"] floating enable sticky enable focus
-for_window [app_id="(?i)yad"] floating enable sticky enable focus
+for_window [app_id="(?i)^thunar$"] floating enable, sticky enable, focus
+for_window [class="(?i)pavucontrol"] floating enable, sticky enable, focus
+for_window [app_id="(?i)pavucontrol"] floating enable, sticky enable, focus
+for_window [app_id="(?i)zenity"] floating enable, sticky enable, focus
 
-exec sleep 3 && open-terminal
+exec sleep 3 && kitty
 exec sleep 6 && open-browser
 
-bindsym $mod+Return exec open-terminal
+bindsym $mod+Return exec kitty
 bindsym $mod+p exec noctalia msg screenshot-region
 bindsym $mod+o exec noctalia msg panel-toggle launcher
 bindsym $mod+n exec noctalia msg panel-toggle control-center
+bindsym $mod+m exec noctalia msg panel-toggle control-center media
 bindsym $mod+Shift+e exec noctalia msg panel-toggle session
 bindsym $mod+Shift+c kill
 
@@ -163,5 +159,5 @@ output eDP-1 mode 1920x1080 position 3840 0
 bindswitch --reload --locked lid:on output eDP-1 disable
 bindswitch --reload --locked lid:off output eDP-1 enable
 
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE && noctalia
-exec solaar -w hide
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE && systemctl --user start x-session.target
+exec noctalia

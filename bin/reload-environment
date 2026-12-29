@@ -5,7 +5,7 @@ shopt -s inherit_errexit
 
 source "${HOME}/environment/lib/helpers.bash"
 
-require_commands git stow systemctl gsettings fc-cache i3-msg pkill
+require_commands git stow systemctl gsettings fc-cache pkill
 
 declare -r ENVIRONMENT_DIR="${HOME}/environment"
 declare -r DOTFILES_DIR="${HOME}/.dotfiles_stow"
@@ -15,31 +15,9 @@ declare -ra FILES_TO_REMOVE=(
     "${HOME}/.bashrc"
     "${HOME}/.bash_profile"
     "${HOME}/.profile"
-    "${HOME}/.xinitrc"
-    "${HOME}/.xprofile"
-    "${HOME}/.Xresources"
     "${HOME}/.gtkrc-2.0"
     "${HOME}/.config/gtk-3.0"
 )
-
-declare -ra CACHE_FILES=(
-    "${HOME}/.cache/rofi-3.runcache"
-    "${HOME}/.cache/rofi-3.druncache"
-    "${HOME}/.cache/dmenu_run"
-    "${HOME}/dmenu_cache"
-)
-
-function reload_session {
-    if [[ -n "${SWAYSOCK:-}" ]]; then
-        swaymsg reload
-        noctalia msg config-reload
-        return 0
-    fi
-
-    systemctl --user restart picom.service dunst.service
-    # i3 restart re-runs 'exec_always open-bar', which quits polybar itself.
-    i3-msg restart
-}
 
 function main {
     rm --recursive --force "${FILES_TO_REMOVE[@]}"
@@ -50,6 +28,8 @@ function main {
 
     cd "${DOTFILES_DIR}" || die "could not cd into ${DOTFILES_DIR}"
     stow --target="${HOME}" --restow -- */
+    find "${HOME}" -maxdepth 1 -xtype l -lname '*.dotfiles_stow/*' -delete
+    find "${HOME}/.config" -xtype l -lname '*.dotfiles_stow/*' -delete
     systemctl --user daemon-reload
 
     local unit
@@ -58,8 +38,6 @@ function main {
             systemctl --user enable "${unit##*/}" &>>/dev/null
         fi
     done
-
-    rm --force "${CACHE_FILES[@]}"
 
     # Prefer the dark GTK theme for apps like zenity. libglib2.0-bin
     # provides gsettings; it ships with Debian by default.
@@ -71,7 +49,8 @@ function main {
         fc-cache --really-force
         # kitty has no remote control enabled; SIGUSR1 makes it reload its config.
         pkill --uid "${UID}" --exact --signal SIGUSR1 kitty || true
-        reload_session
+        swaymsg reload
+        noctalia msg config-reload
     } >/dev/null || true
 }
 

@@ -1,4 +1,5 @@
 [shell]
+polkit_agent = true
 setup_wizard_enabled = false
 telemetry_enabled = false
 font_family = "GeistMono Nerd Font"
@@ -8,7 +9,7 @@ enabled = false
 
 [shell.panel]
 transparency_mode = "solid"
-control_center_placement = "floating"
+control_center_placement = "attached"
 wallpaper_placement = "floating"
 session_placement = "floating"
 shadow = false
@@ -75,8 +76,8 @@ reserve_space = true
 background_opacity = 0.85
 shadow = false
 start = ["workspaces"]
-center = ["clock"]
-end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
+center = ["notifications", "media"]
+end = ["vpn", "battery", "tray", "bluetooth", "network", "volume", "clock"]
 
 [wallpaper]
 enabled = true
@@ -94,5 +95,32 @@ order = "random"
 up = ["up", "ctrl+p"]
 down = ["down", "ctrl+n"]
 
-[widget.control-center]
-glyph = "adjustments-horizontal"
+[plugins]
+enabled = ["work/vpn"]
+
+[widget.vpn]
+type = "work/vpn:vpn"
+
+[control_center]
+sidebar_section = "none"
+
+[widget.clock]
+format = "{:%a %d %H:%M}"
+
+[widget.clock.actions]
+left = "panel-toggle control-center calendar"
+
+[widget.battery]
+show_label = false
+
+[widget.network]
+show_label = false
+
+[widget.volume]
+show_label = false
+
+[widget.media]
+title_scroll = "always"
+min_length = 220
+max_length = 220
+hide_when_no_media = true
