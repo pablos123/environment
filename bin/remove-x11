@@ -56,13 +56,14 @@ declare -ra SYSTEM_FILES=(
     /etc/systemd/system/autorandr.service.d
     /etc/systemd/system/autorandr-lid-listener.service.d
     /etc/X11/xorg.conf.d/50-keyboard-autorepeat.conf
+    /usr/local/etc/xdg/dunst
     /usr/share/hardcode-tray
+    "${HOME}/.config/Hardcode-Tray"
     /usr/local/lib/python3.13/dist-packages/HardcodeTray
 )
 
 declare -ra HOME_FILES=(
     "${REPOS_DIR}/paperview"
-    "${HOME}/.config/Hardcode-Tray"
     "${HOME}/.config/autorandr"
     "${HOME}/.local/share/xorg"
     "${HOME}/.local/state/sway-trial-backup"
