@@ -85,9 +85,17 @@ concave_edge_corners = false
 reserve_space = true
 background_opacity = 0.85
 shadow = false
+widget_spacing = 14
 start = ["workspaces"]
-center = ["notifications", "media"]
-end = ["vpn", "battery", "tray", "bluetooth", "network", "volume", "clock"]
+center = ["notifications", "media", "visualizer"]
+end = ["vpn", "battery", "tray", "bluetooth", "network", "volume", "weather", "clock"]
+
+[location]
+address = "Rosario, Santa Fe, Argentina"
+
+[weather]
+enabled = true
+unit = "metric"
 
 [wallpaper]
 enabled = true
@@ -127,6 +135,14 @@ show_label = false
 
 [widget.volume]
 show_label = false
+
+[widget.weather]
+show_condition = false
+
+[widget.visualizer]
+type = "audio_visualizer"
+color_1 = "primary"
+color_2 = "secondary"
 
 [widget.media]
 title_scroll = "always"

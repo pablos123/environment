@@ -1,21 +1,21 @@
 # Environment
 
-I consider this environment to be simple, stable and with a versatile configuration.
+I consider this environment to be simple, stable and versatile.
 
-I am using this set of tools since a lot of time and I do not think I will change them any time soon.
+It has changed a lot over the years.
 
-I resigned from the battle for visual consistency a long time ago, it is not worth it.
+Currently the desktop is SwayFX with Noctalia, on Wayland.
 
-I use the latest stable release of Debian headless. I run this setup after a fresh Debian headless install.
+I run this setup on a fresh headless install of the latest stable Debian release.
 
 ---
 
-With `root`.
+As `root`.
 ```bash
 bash <(wget --no-cache --no-cookies -qO- https://raw.githubusercontent.com/pablos123/environment/refs/heads/main/bin/post-install)
 ```
 
-With `pab`.
+As `pab`.
 ```bash
 bash <(wget --no-cache --no-cookies -qO- https://raw.githubusercontent.com/pablos123/environment/refs/heads/main/bin/setup)
 ```
