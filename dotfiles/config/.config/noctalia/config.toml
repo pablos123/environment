@@ -18,6 +18,9 @@ shadow = false
 directory = "~/images/screenshots"
 filename_pattern = "%Y-%m-%d_%H-%M"
 append_mode_suffix = false
+annotate = true
+save_to_file = false
+copy_to_clipboard = true
 
 [shell.launcher]
 layout = "simple"
@@ -36,6 +39,12 @@ global = true
 
 [notification]
 background_opacity = 1.0
+filter_order = ["expire"]
+
+[notification.filter.expire]
+enabled = true
+match_content = ".*"
+allow_permanent = false
 
 [osd]
 background_opacity = 1.0
@@ -83,7 +92,6 @@ end = ["vpn", "battery", "tray", "bluetooth", "network", "volume", "clock"]
 enabled = true
 directory = "~/images/wallpapers-current"
 fill_mode = "crop"
-transition = ["fade"]
 transition_duration = 2000
 
 [wallpaper.automation]
