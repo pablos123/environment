@@ -3,6 +3,7 @@ polkit_agent = true
 setup_wizard_enabled = false
 telemetry_enabled = false
 font_family = "GeistMono Nerd Font"
+avatar_path = "~/images/wallpapers/avatar.png"
 
 [shell.animation]
 enabled = false
@@ -87,8 +88,16 @@ background_opacity = 0.85
 shadow = false
 widget_spacing = 14
 start = ["workspaces"]
-center = ["notifications", "media", "visualizer"]
+center = ["notifications", "visualizer"]
 end = ["vpn", "battery", "tray", "bluetooth", "network", "volume", "weather", "clock"]
+
+[idle.behavior.lock]
+timeout = 600
+action = "lock"
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off"
 
 [location]
 address = "Rosario, Santa Fe, Argentina"
@@ -121,6 +130,9 @@ type = "work/vpn:vpn"
 [control_center]
 sidebar_section = "none"
 
+[control_center.media]
+show_visualizer = false
+
 [widget.clock]
 format = "{:%a %d %H:%M}"
 
@@ -143,12 +155,12 @@ show_condition = false
 type = "audio_visualizer"
 color_1 = "primary"
 color_2 = "secondary"
+width = 120
+bands = 32
 
-[widget.media]
-title_scroll = "always"
-min_length = 220
-max_length = 220
-hide_when_no_media = true
+[widget.visualizer.actions]
+left = "panel-toggle control-center media"
+right = "media toggle"
 
 [widget.tray]
 colorize_icons = true

@@ -46,6 +46,7 @@ declare -ra APT_PACKAGES=(
     wavemon
     lsb-release
     upower
+    power-profiles-daemon
     solaar
     ncal
     valgrind
