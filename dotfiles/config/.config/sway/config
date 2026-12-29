@@ -67,7 +67,7 @@ for_window [app_id="(?i)^chrome-music\.youtube\.com__"] move container to worksp
 for_window [instance="(?i)tidal.com"] move container to workspace 9
 for_window [app_id="(?i)^chrome-tidal\.com__"] move container to workspace 9
 
-for_window [app_id="(?i)^thunar$"] floating enable, sticky enable, focus
+for_window [app_id="^dev\.noctalia\.luciole$"] floating enable, sticky enable, focus
 for_window [class="(?i)pavucontrol"] floating enable, sticky enable, focus
 for_window [app_id="(?i)pavucontrol"] floating enable, sticky enable, focus
 for_window [app_id="(?i)zenity"] floating enable, sticky enable, focus
@@ -80,6 +80,7 @@ bindsym $mod+p exec noctalia msg screenshot-region
 bindsym $mod+o exec noctalia msg panel-toggle launcher
 bindsym $mod+n exec noctalia msg panel-toggle control-center
 bindsym $mod+m exec noctalia msg panel-toggle control-center media
+bindsym $mod+Shift+w exec noctalia msg wallpaper-next
 bindsym $mod+Shift+e exec noctalia msg panel-toggle session
 bindsym $mod+Shift+c kill
 

@@ -39,11 +39,13 @@ function main {
 
     sudo apt update >/dev/null
 
-    log "Installing Noctalia"
-    sudo apt install --yes noctalia >/dev/null
+    log "Installing Noctalia and Luciole"
+    sudo apt install --yes noctalia luciole >/dev/null
+    xdg-mime default dev.noctalia.luciole.desktop inode/directory
 
     log "Verifying Noctalia installation"
     command -v noctalia >/dev/null || die "noctalia not found after installation"
+    command -v luciole >/dev/null || die "luciole not found after installation"
 }
 
 main "$@"

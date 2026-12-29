@@ -55,7 +55,8 @@ wallpaper_scheme = "m3-tonal-spot"
 terminal_colors = "standard"
 
 [theme.templates]
-enable_builtin_templates = false
+enable_builtin_templates = true
+builtin_ids = ["luciole"]
 
 [theme.templates.user.kitty]
 input_path = "/usr/share/noctalia/assets/templates/kitty/kitty.conf"

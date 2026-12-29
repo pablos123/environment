@@ -69,7 +69,6 @@ declare -ra APT_PACKAGES=(
     calendar
     fortune-mod
     espeak
-    thunar
     pkexec
     inotify-tools
     libnotify-bin
@@ -126,7 +125,6 @@ function main {
     fi
 
     log "Setting default applications"
-    xdg-mime default thunar.desktop inode/directory
     xdg-mime default imv-dir.desktop "${IMAGE_TYPES[@]}"
 }
 

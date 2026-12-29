@@ -84,6 +84,7 @@ alias c='cd'
 
 alias :q='exit'
 alias :wq='exit'
+alias xit='exit'
 
 alias vim='nvim'
 alias im='vim'

@@ -119,7 +119,7 @@ function remove_leftover_files {
 
 function main {
     [[ -n "${SWAYSOCK:-}" ]] || die "run this inside Sway, after bin/setup and a reboot"
-    require_commands sudo apt dpkg-query make ninja noctalia kitty zenity thunar imv-dir
+    require_commands sudo apt dpkg-query make ninja noctalia kitty zenity luciole imv-dir
 
     confirm "Remove i3, X11 and the apps they used?" || die "aborted"
 
