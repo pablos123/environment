@@ -87,7 +87,7 @@ declare -ra APT_PACKAGES=(
     inxi
     eza
     thunderbird
-    papirus-icon-theme
+    bibata-cursor-theme
     fonts-noto-color-emoji
     fwupd
     sshfs
