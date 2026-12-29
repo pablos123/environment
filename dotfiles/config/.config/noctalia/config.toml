@@ -153,6 +153,7 @@ show_condition = false
 
 [widget.visualizer]
 type = "audio_visualizer"
+show_when_idle = true
 color_1 = "primary"
 color_2 = "secondary"
 width = 120
