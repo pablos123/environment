@@ -50,10 +50,7 @@ declare -ra APT_PACKAGES=(
     solaar
     ncal
     valgrind
-    zathura
-    zathura-djvu
-    zathura-ps
-    zathura-cb
+    evince
     ffmpeg
     imv
     mpv
@@ -108,6 +105,14 @@ declare -ra IMAGE_TYPES=(
     image/webp
 )
 
+declare -ra DOCUMENT_TYPES=(
+    application/pdf
+    application/postscript
+    application/vnd.comicbook+zip
+    application/vnd.comicbook-rar
+    image/vnd.djvu
+)
+
 function main {
     log "Updating system packages"
     sudo apt update >/dev/null
@@ -126,6 +131,7 @@ function main {
 
     log "Setting default applications"
     xdg-mime default imv-dir.desktop "${IMAGE_TYPES[@]}"
+    xdg-mime default org.gnome.Evince.desktop "${DOCUMENT_TYPES[@]}"
 }
 
 main "$@"
