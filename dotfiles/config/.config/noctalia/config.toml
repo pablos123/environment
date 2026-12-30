@@ -49,7 +49,14 @@ layer = "top"
 follow_focused_output = true
 max_visible = 3
 history_retention_hours = 168
-filter_order = ["quiet"]
+filter_order = ["screenshot-saved", "quiet"]
+
+[notification.filter.screenshot-saved]
+enabled = true
+match = "Noctalia"
+match_content = "^Screenshot saved$"
+show_toast = false
+play_sound = false
 
 [notification.filter.quiet]
 enabled = true
