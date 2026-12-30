@@ -80,11 +80,18 @@ terminal_colors = "standard"
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = ["luciole"]
-community_ids = ["mailspring"]
 
 [theme.templates.user.chrome]
 input_path = "templates/chrome.json"
 output_path = "/etc/opt/chrome/policies/managed/theme.json"
+
+[theme.templates.user.gtk-3]
+input_path = "/usr/share/noctalia/assets/templates/gtk/gtk3.css"
+output_path = "$XDG_CACHE_HOME/theme/gtk-3.css"
+
+[theme.templates.user.gtk-4]
+input_path = "/usr/share/noctalia/assets/templates/gtk/gtk4.css"
+output_path = "$XDG_CACHE_HOME/theme/gtk-4.css"
 
 [theme.templates.user.kitty]
 input_path = "/usr/share/noctalia/assets/templates/kitty/kitty.conf"
@@ -95,6 +102,18 @@ post_hook = "pkill -USR1 -x kitty || true"
 input_path = "templates/kitty-tabs.conf"
 output_path = "$XDG_CACHE_HOME/theme/kitty-tabs.conf"
 post_hook = "pkill -USR1 -x kitty || true"
+
+[theme.templates.user.mailspring-package]
+input_path = "templates/mailspring-package.json"
+output_path = "$XDG_CONFIG_HOME/Mailspring/packages/noctalia/package.json"
+
+[theme.templates.user.mailspring-variables]
+input_path = "templates/mailspring-variables.less"
+output_path = "$XDG_CONFIG_HOME/Mailspring/packages/noctalia/styles/ui-variables.less"
+
+[theme.templates.user.mailspring-index]
+input_path = "templates/mailspring-index.less"
+output_path = "$XDG_CONFIG_HOME/Mailspring/packages/noctalia/styles/index.less"
 
 [theme.templates.user.nvim]
 input_path = "templates/nvim.lua"

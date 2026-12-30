@@ -1,0 +1,102 @@
+@import 'ui-variables';
+
+.nav-rail-frame,
+.sheet-toolbar .sheet-toolbar-container,
+.account-sidebar,
+.calendar-source-list,
+.contacts-perspective-list,
+.preferences-sidebar,
+.column-RootSidebar .notifications,
+.column-RootSidebar .sidebar-activity {
+  body.platform-linux & {
+    background: @bar;
+    color: @bar-text;
+    box-shadow: none;
+  }
+}
+
+#message-list,
+.thread-list .list-item:not(.focused):not(.selected):not(:hover) {
+  background: @white;
+}
+
+.account-switcher img {
+  filter: invert(100%);
+}
+
+.nav-rail {
+  .nav-rail-section::before {
+    border-top-color: fade(@bar-text, 12%);
+  }
+  .nav-rail-item {
+    img.content-mask,
+    .view-icon {
+      background-color: @bar-text;
+    }
+    &:hover,
+    &.active {
+      background: fade(@bar-text, 10%);
+    }
+  }
+}
+
+.outline-view {
+  .heading,
+  .item:not(.selected) {
+    color: @bar-text;
+  }
+  .heading {
+    opacity: 0.6;
+  }
+  .heading .add-item-button img,
+  .item:not(.selected) img.content-mask {
+    background-color: @bar-text;
+  }
+  .item .item-count-box:not(.alt-count) {
+    color: @bar-text;
+    box-shadow: 0 0 0 0.5px fade(@bar-text, 50%);
+  }
+  .disclosure-triangle div {
+    border-left-color: @bar-text;
+  }
+}
+
+body.platform-linux .sheet-toolbar {
+  border-bottom-color: @bar;
+
+  .btn-toolbar {
+    background: fade(@bar-text, 10%);
+    color: @bar-text;
+    &:hover {
+      background: fade(@bar-text, 18%);
+    }
+  }
+  .btn img.content-mask,
+  .item-back img.content-mask {
+    background-color: @bar-text;
+  }
+  .btn-ghost[aria-pressed='true'] img.content-mask {
+    background-color: @bar-accent;
+  }
+  .item-compose svg,
+  .item-back .item-back-title,
+  .window-title,
+  .selection-bar .centered {
+    color: @bar-text;
+  }
+
+  .thread-search-bar,
+  .contact-search-bar,
+  .event-search-bar {
+    background: fade(@bar-text, 10%);
+    box-shadow: none;
+    .layer-tokens,
+    input,
+    input::placeholder {
+      color: @bar-text;
+    }
+    .search-accessory {
+      filter: invert(100%);
+    }
+  }
+}

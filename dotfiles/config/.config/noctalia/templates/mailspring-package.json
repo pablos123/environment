@@ -1,0 +1,11 @@
+{
+  "name": "noctalia",
+  "displayName": "Noctalia",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "White mail, sidebar and top bar from the wallpaper",
+  "license": "MIT",
+  "engines": {
+    "mailspring": "*"
+  }
+}
