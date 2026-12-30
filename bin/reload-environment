@@ -19,10 +19,9 @@ declare -ra FILES_TO_REMOVE=(
 )
 
 function main {
-    rm --recursive --force "${FILES_TO_REMOVE[@]}"
-
     git -C "${ENVIRONMENT_DIR}" pull --ff-only >/dev/null
 
+    rm --recursive --force "${FILES_TO_REMOVE[@]}"
     cp --recursive "${ENVIRONMENT_DIR}/dotfiles" "${DOTFILES_DIR}"
 
     cd "${DOTFILES_DIR}" || die "could not cd into ${DOTFILES_DIR}"
