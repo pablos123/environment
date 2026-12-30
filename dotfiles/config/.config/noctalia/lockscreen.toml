@@ -79,14 +79,15 @@ center_password_text = true
 type = "media_player"
 output = "eDP-1"
 cx = 960.0
-cy = 750.0
-box_width = 400.0
-box_height = 110.0
+cy = 810.0
+box_width = 260.0
+box_height = 230.0
 placement_width = 1920.0
 placement_height = 1080.0
 
 [lockscreen_widgets.widget."lockscreen-media@eDP-1".settings]
 background = false
+layout = "vertical"
 hide_when_no_media = true
 
 [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1"]
@@ -154,12 +155,13 @@ center_password_text = true
 type = "media_player"
 output = "HDMI-A-1"
 cx = 960.0
-cy = 750.0
-box_width = 400.0
-box_height = 110.0
+cy = 810.0
+box_width = 260.0
+box_height = 230.0
 placement_width = 1920.0
 placement_height = 1080.0
 
 [lockscreen_widgets.widget."lockscreen-media@HDMI-A-1".settings]
 background = false
+layout = "vertical"
 hide_when_no_media = true
