@@ -80,10 +80,20 @@ terminal_colors = "standard"
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = ["luciole"]
+community_ids = ["mailspring"]
+
+[theme.templates.user.chrome]
+input_path = "templates/chrome.json"
+output_path = "/etc/opt/chrome/policies/managed/theme.json"
 
 [theme.templates.user.kitty]
 input_path = "/usr/share/noctalia/assets/templates/kitty/kitty.conf"
 output_path = "$XDG_CACHE_HOME/theme/kitty.conf"
+post_hook = "pkill -USR1 -x kitty || true"
+
+[theme.templates.user.kitty-tabs]
+input_path = "templates/kitty-tabs.conf"
+output_path = "$XDG_CACHE_HOME/theme/kitty-tabs.conf"
 post_hook = "pkill -USR1 -x kitty || true"
 
 [theme.templates.user.nvim]
@@ -95,6 +105,10 @@ post_hook = "pkill -USR1 -x nvim || true"
 input_path = "templates/sway"
 output_path = "$XDG_CACHE_HOME/theme/sway"
 post_hook = "swaymsg \"$(cat ~/.cache/theme/sway)\""
+
+[theme.templates.user.zed]
+input_path = "templates/zed.json"
+output_path = "$XDG_CONFIG_HOME/zed/themes/wallpaper.json"
 
 [bar]
 order = ["default"]

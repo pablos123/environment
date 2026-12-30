@@ -41,7 +41,6 @@ declare -ra APT_PACKAGES=(
     hyperfine
     progress
     htop
-    btop
     nvtop
     wavemon
     lsb-release
@@ -83,7 +82,6 @@ declare -ra APT_PACKAGES=(
     pandoc
     meld
     aria2
-    tmux
     inxi
     eza
     thunderbird

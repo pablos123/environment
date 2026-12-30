@@ -7,6 +7,8 @@ source "${HOME}/environment/lib/helpers.bash"
 
 require_commands curl gpg sudo apt
 
+declare -r THEME_POLICY="/etc/opt/chrome/policies/managed/theme.json"
+
 function main {
     if [[ ! -f "/usr/share/keyrings/google-chrome.gpg" ]]; then
         log "Setting up Google Chrome repository"
@@ -32,6 +34,12 @@ function main {
 
     log "Verifying Google Chrome installation"
     command -v google-chrome-stable >/dev/null || die "google-chrome-stable not found after installation"
+
+    if [[ ! -f "${THEME_POLICY}" ]]; then
+        log "Creating the Google Chrome theme policy"
+        sudo mkdir --parents "${THEME_POLICY%/*}"
+        sudo install --owner="${USER}" --mode=644 /dev/null "${THEME_POLICY}"
+    fi
 
     if command -v xdg-settings >/dev/null; then
         log "Setting default browser"

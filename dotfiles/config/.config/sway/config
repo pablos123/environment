@@ -1,6 +1,6 @@
 set $mod Mod4
 
-font pango:ZedMono Nerd Font Bold 10
+font pango:GeistMono Nerd Font Bold 10
 
 set $lg "LG Electronics LG FULL HD 0x01010101"
 set $philips "Philips Consumer Electronics Company PHL 272V8 0x00008049"
