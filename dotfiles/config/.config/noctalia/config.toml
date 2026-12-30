@@ -137,7 +137,7 @@ up = ["up", "ctrl+p"]
 down = ["down", "ctrl+n"]
 
 [plugins]
-enabled = ["work/vpn"]
+enabled = ["work/vpn", "environment/lock-music"]
 
 [widget.vpn]
 type = "work/vpn:vpn"

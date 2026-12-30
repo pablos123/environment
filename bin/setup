@@ -16,6 +16,7 @@ declare -ra NEEDED_DIRECTORIES=(
     "${HOME}/.base_repos"
     "${HOME}/bin"
     "${HOME}/.local/bin"
+    "${HOME}/.local/share/noctalia/plugins"
     "${HOME}/playground"
     "${HOME}/images/screenshots"
 )
