@@ -43,7 +43,7 @@ border_color = "primary"
 show_app_name = false
 show_actions = false
 show_progress_bar = false
-position = "bottom_right"
+position = "top_right"
 layer = "top"
 follow_focused_output = true
 max_visible = 3
@@ -57,7 +57,12 @@ play_sound = false
 allow_permanent = false
 
 [osd]
-background_opacity = 1.0
+background_opacity = 0.85
+border_color = "primary"
+follow_focused_output = true
+
+[osd.kinds]
+media = false
 
 [theme]
 source = "wallpaper"

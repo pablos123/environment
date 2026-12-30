@@ -29,3 +29,8 @@ layer_effects "noctalia-notification" {
     blur enable
     blur_ignore_transparent enable
 }
+
+layer_effects "noctalia-osd" {
+    blur enable
+    blur_ignore_transparent enable
+}
