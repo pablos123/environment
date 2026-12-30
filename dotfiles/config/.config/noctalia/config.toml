@@ -21,7 +21,7 @@ directory = "~/images/screenshots"
 filename_pattern = "%Y-%m-%d_%H-%M"
 append_mode_suffix = false
 annotate = true
-save_to_file = false
+save_to_file = true
 copy_to_clipboard = true
 
 [shell.launcher]
