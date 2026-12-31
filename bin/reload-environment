@@ -18,6 +18,18 @@ declare -ra FILES_TO_REMOVE=(
     "${HOME}/.config/gtk-3.0"
 )
 
+function reload_noctalia_state {
+    local settings_file="${HOME}/.local/state/noctalia/settings.toml"
+
+    # Drop runtime overrides so config.toml is authoritative, then pick a
+    # wallpaper from [wallpaper].directory; otherwise Noctalia keeps its
+    # built-in default until the automation timer fires.
+    rm --force "${settings_file}"
+    noctalia msg config-reload >/dev/null
+    sleep 1
+    noctalia msg wallpaper-random >/dev/null
+}
+
 function main {
     git -C "${ENVIRONMENT_DIR}" pull --ff-only >/dev/null
 
@@ -29,6 +41,7 @@ function main {
     find "${HOME}" -maxdepth 1 -xtype l -lname '*.dotfiles_stow/*' -delete
     find "${HOME}/.config" -xtype l -lname '*.dotfiles_stow/*' -delete
     systemctl --user daemon-reload
+    systemctl --user restart filter-chain.service
 
     local unit
     for unit in "${ENVIRONMENT_DIR}/dotfiles/config/.config/systemd/user"/*; do
@@ -51,7 +64,7 @@ function main {
         # kitty has no remote control enabled; SIGUSR1 makes it reload its config.
         pkill --uid "${UID}" --exact --signal SIGUSR1 kitty || true
         swaymsg reload
-        noctalia msg config-reload
+        reload_noctalia_state
     } >/dev/null || true
 }
 
