@@ -191,7 +191,7 @@ up = ["up", "ctrl+p"]
 down = ["down", "ctrl+n"]
 
 [plugins]
-enabled = ["work/vpn", "pablos123/lock-music", "pablos123/audio-routing"]
+enabled = ["work/vpn", "pablos123/lock-music", "pablos123/audio-routing", "pablos123/equalizer"]
 
 [widget.vpn]
 type = "work/vpn:vpn"
@@ -233,7 +233,8 @@ bands = 32
 
 [widget.visualizer.actions]
 left = "panel-toggle control-center media"
-right = "media toggle"
+middle = "media toggle"
+right = "panel-toggle pablos123/equalizer:panel"
 
 [widget.tray]
 colorize_icons = true

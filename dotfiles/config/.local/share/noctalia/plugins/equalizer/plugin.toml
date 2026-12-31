@@ -1,0 +1,20 @@
+id = "pablos123/equalizer"
+name = "Equalizer"
+version = "1.0.0"
+plugin_api = 51
+author = "Pablo Saavedra (https://github.com/pablos123)"
+description = "Ten-band equalizer for everything that plays through the default output."
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 525
+height = "content"
+max_height = 400
+placement = "attached"
+position = "center"
+open_near_click = false
+
+[[service]]
+id = "restore"
+entry = "service.luau"

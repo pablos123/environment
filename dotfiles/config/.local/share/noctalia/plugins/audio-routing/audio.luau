@@ -9,6 +9,11 @@ local SNAPSHOT_CMD = table.concat({
     "pactl -f json list sink-inputs",
 }, "; ")
 
+-- The equalizer sits between the apps and the real output (see the equalizer
+-- plugin), so its two ends are neither a device nor an app to list.
+local EQUALIZER_INPUT = "effect_input.equalizer"
+local EQUALIZER_OUTPUT = "effect_output.equalizer"
+
 local PROFILE_LABELS = {
     off = "Off",
     ["a2dp-sink"] = "A2DP (music)",
@@ -119,26 +124,47 @@ local function fetch(callback)
             })
         end
 
+        local equalizerIndex = nil
         for _, sink in ipairs(sinks) do
-            local description = sink.description or sink.name
-            table.insert(state.sinks, {
-                index = tostring(sink.index),
-                name = sink.name,
-                label = shortLabel(description),
-            })
+            if sink.name == EQUALIZER_INPUT then
+                equalizerIndex = sink.index
+            else
+                local description = sink.description or sink.name
+                table.insert(state.sinks, {
+                    index = tostring(sink.index),
+                    name = sink.name,
+                    label = shortLabel(description),
+                })
+            end
+        end
+
+        local function nodeName(stream)
+            return stream.properties and stream.properties["node.name"]
+        end
+        local equalizedSink = equalizerIndex
+        for _, stream in ipairs(streams) do
+            if nodeName(stream) == EQUALIZER_OUTPUT then
+                equalizedSink = stream.sink
+            end
         end
 
         for _, stream in ipairs(streams) do
-            local props = stream.properties or {}
-            local label = props["application.name"] or props["media.name"] or props["node.name"]
-            if label == nil or label == "" then
-                label = "Stream " .. tostring(stream.index)
+            if nodeName(stream) ~= EQUALIZER_OUTPUT then
+                local props = stream.properties or {}
+                local label = props["application.name"] or props["media.name"] or props["node.name"]
+                if label == nil or label == "" then
+                    label = "Stream " .. tostring(stream.index)
+                end
+                local sinkIndex = stream.sink
+                if sinkIndex == equalizerIndex then
+                    sinkIndex = equalizedSink
+                end
+                table.insert(state.streams, {
+                    index = tostring(stream.index),
+                    sinkIndex = tostring(sinkIndex),
+                    label = label,
+                })
             end
-            table.insert(state.streams, {
-                index = tostring(stream.index),
-                sinkIndex = tostring(stream.sink),
-                label = label,
-            })
         end
 
         local counts = {}

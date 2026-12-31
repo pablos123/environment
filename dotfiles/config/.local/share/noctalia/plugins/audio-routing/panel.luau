@@ -63,16 +63,19 @@ local function row(label, options, selected, onChange)
                     break
                 end
             end
-            return ui.select({
-                width = SELECT_WIDTH,
-                options = options,
-                selectedIndex = selectedIndex or 0,
-                onChange = function(index, _text)
-                    local i = tonumber(index)
-                    if i ~= nil then
-                        onChange(i + 1)
-                    end
-                end,
+            -- ui.select ignores its own width and grows to fit its text; it only
+            -- shrinks and elides when stretched by a fixed-width parent.
+            return ui.column({ width = SELECT_WIDTH, align = "stretch" }, {
+                ui.select({
+                    options = options,
+                    selectedIndex = selectedIndex or 0,
+                    onChange = function(index, _text)
+                        local i = tonumber(index)
+                        if i ~= nil then
+                            onChange(i + 1)
+                        end
+                    end,
+                }),
             })
         end)(),
     })
