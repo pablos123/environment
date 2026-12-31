@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+shopt -s inherit_errexit
+
+source "${HOME}/environment/lib/helpers.bash"
+
+require_commands noctalia ln sort
+
+declare -r IMAGES_DIR="${HOME}/images"
+declare -r WALLPAPERS_DIR="${IMAGES_DIR}/wallpapers"
+declare -r WALLPAPERS_LINK="${IMAGES_DIR}/wallpapers-current"
+declare -r WALLPAPERS_RELATIVE_DIR="${WALLPAPERS_DIR#"${IMAGES_DIR}/"}"
+
+function collect_themes {
+    local -n themes_ref="$1"
+
+    local dir
+    local name
+    for dir in "${WALLPAPERS_DIR}"/*/; do
+        [[ -d "${dir}" ]] || continue
+        name="${dir%/}"
+        themes_ref+=("${name##*/}")
+    done
+
+    ((${#themes_ref[@]})) || die "no wallpaper themes found in ${WALLPAPERS_DIR}"
+}
+
+function main {
+    [[ -d "${WALLPAPERS_DIR}" ]] || die "wallpapers directory not found: ${WALLPAPERS_DIR}"
+
+    local -a themes=()
+    collect_themes themes
+
+    local choice
+    choice="$(printf '%s\n' "${themes[@]}" | sort | noctalia dmenu --prompt 'wallpaper theme')" || return 0
+
+    [[ -n "${choice}" ]] || return 0
+
+    local theme
+    for theme in "${themes[@]}"; do
+        [[ "${theme}" == "${choice}" ]] || continue
+
+        ln --symbolic --no-dereference --force --no-target-directory \
+            "${WALLPAPERS_RELATIVE_DIR}/${choice}" "${WALLPAPERS_LINK}"
+
+        # Noctalia watches the resolved directory, so a reload makes it see the new link.
+        noctalia msg config-reload
+        noctalia msg wallpaper-random
+        return 0
+    done
+
+    die "unknown wallpaper theme: ${choice}"
+}
+
+main "$@"
