@@ -18,6 +18,20 @@ declare -ra FILES_TO_REMOVE=(
     "${HOME}/.config/gtk-3.0"
 )
 
+function reload_local_plugins {
+    local -a plugins
+    mapfile -t plugins < <(noctalia msg plugins list 2>/dev/null | awk '$2 == "[local]" && $4 == "enabled" {print $1}')
+
+    # Noctalia caches Luau modules per plugin instance; disabling and re-enabling
+    # is the only way to pick up edits to local plugin files without restarting it.
+    local plugin
+    for plugin in "${plugins[@]}"; do
+        noctalia msg plugins disable "${plugin}" >/dev/null
+        noctalia msg plugins enable "${plugin}" >/dev/null
+    done
+    sleep 1
+}
+
 function reload_noctalia_state {
     local settings_file="${HOME}/.local/state/noctalia/settings.toml"
 
@@ -64,6 +78,7 @@ function main {
         # kitty has no remote control enabled; SIGUSR1 makes it reload its config.
         pkill --uid "${UID}" --exact --signal SIGUSR1 kitty || true
         swaymsg reload
+        reload_local_plugins
         reload_noctalia_state
     } >/dev/null || true
 }

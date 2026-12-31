@@ -4,6 +4,7 @@
 local NODE = "effect_input.equalizer"
 local BANDS = { "31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k" }
 local MAX_DB = 12
+local HEADROOM_DB = 6
 
 local function settingsPath()
     local dir = noctalia.pluginDataDir()
@@ -43,8 +44,10 @@ local function apply(settings, callback)
         peak = math.max(peak, gain)
         table.insert(params, string.format('"band_%d:Gain" %.1f', i, gain))
     end
-    -- Lower everything by the largest boost so boosted bands cannot clip.
-    table.insert(params, string.format('"preamp:Mult" %.4f', 10 ^ (-peak / 20)))
+    -- Keep boosts audible up to HEADROOM_DB; only attenuate beyond that so
+    -- boosted bands cannot clip.
+    local preampDb = -math.max(0, peak - HEADROOM_DB)
+    table.insert(params, string.format('"preamp:Mult" %.4f', 10 ^ (preampDb / 20)))
     noctalia.runAsync({
         "pw-cli", "set-param", NODE, "Props",
         "{ params = [ " .. table.concat(params, " ") .. " ] }",
