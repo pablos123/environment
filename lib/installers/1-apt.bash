@@ -11,7 +11,6 @@ declare -ra APT_PACKAGES=(
     build-essential
     pipewire-audio
     pulseaudio-utils
-    pavucontrol
     network-manager
     bluetooth
     bluez
@@ -47,7 +46,6 @@ declare -ra APT_PACKAGES=(
     upower
     power-profiles-daemon
     solaar
-    ncal
     valgrind
     evince
     ffmpeg
@@ -61,14 +59,10 @@ declare -ra APT_PACKAGES=(
     tar
     img2pdf
     zbar-tools
-    cowsay
-    lolcat
-    calendar
     fortune-mod
     espeak
     pkexec
     inotify-tools
-    libnotify-bin
     luarocks
     keepassxc
     gnome-keyring

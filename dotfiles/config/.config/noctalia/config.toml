@@ -80,6 +80,7 @@ terminal_colors = "standard"
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = ["luciole"]
+community_ids = ["zed"]
 
 [theme.templates.user.chrome]
 input_path = "templates/chrome.json"
@@ -125,9 +126,14 @@ input_path = "templates/sway"
 output_path = "$XDG_CACHE_HOME/theme/sway"
 post_hook = "swaymsg \"$(cat ~/.cache/theme/sway)\""
 
-[theme.templates.user.zed]
-input_path = "templates/zed.json"
-output_path = "$XDG_CONFIG_HOME/zed/themes/wallpaper.json"
+[theme.templates.user.zen-notes-theme]
+input_path = "templates/zen-notes-theme.css"
+output_path = "$XDG_CONFIG_HOME/zennotes/themes/noctalia/theme.css"
+post_hook = '[ -f "$HOME/.config/zennotes/config.toml" ] && sed -i -e "s/^theme_family = \"[^\"]*\"/theme_family = \"custom\"/" -e "s/^theme_id = \"[^\"]*\"/theme_id = \"custom-noctalia\"/" -e "s/^theme_mode = \"[^\"]*\"/theme_mode = \"{{mode}}\"/" "$HOME/.config/zennotes/config.toml" || true'
+
+[theme.templates.user.zen-notes-manifest]
+input_path = "templates/zen-notes-manifest.json"
+output_path = "$XDG_CONFIG_HOME/zennotes/themes/noctalia/manifest.json"
 
 [bar]
 order = ["default"]
@@ -177,7 +183,7 @@ up = ["up", "ctrl+p"]
 down = ["down", "ctrl+n"]
 
 [plugins]
-enabled = ["work/vpn", "environment/lock-music"]
+enabled = ["work/vpn", "environment/lock-music", "environment/audio-routing"]
 
 [widget.vpn]
 type = "work/vpn:vpn"
@@ -202,6 +208,9 @@ show_label = false
 
 [widget.volume]
 show_label = false
+
+[widget.volume.actions]
+right = "panel-toggle environment/audio-routing:panel"
 
 [widget.weather]
 show_condition = false

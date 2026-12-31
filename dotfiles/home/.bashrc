@@ -107,7 +107,6 @@ alias bigdirs='(sudo du --human-readable / | sort --reverse --human-numeric-sort
 alias myip='printf "External: " && curl --no-progress-meter ifconfig.me && echo && printf "Local: " && hostname -I'
 alias sources='grep --color=always -v -E "^#|^ *$" /etc/apt/sources.list /etc/apt/sources.list.d/*'
 alias weather='curl wttr.in/rosario'
-alias calendar_fact='calendar | head --lines=1 | cowsay -f duck | lolcat'
 alias tree='tree --dirsfirst --gitignore --classify --color=always -A'
 alias tre='tree'
 alias ssh='TERM=xterm-256color ssh'

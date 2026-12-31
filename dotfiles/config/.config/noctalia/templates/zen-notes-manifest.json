@@ -1,0 +1,11 @@
+{
+  "name": "Noctalia",
+  "author": "environment",
+  "version": "1.0.0",
+  "description": "Wallpaper-derived Noctalia palette.",
+  "modes": "both",
+  "preview": {
+    "light": "{{colors.primary.light.hex}}",
+    "dark": "{{colors.primary.dark.hex}}"
+  }
+}
