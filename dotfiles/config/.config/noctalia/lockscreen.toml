@@ -76,7 +76,7 @@ show_keyboard_layout = false
 center_password_text = true
 
 [lockscreen_widgets.widget."lockscreen-media@eDP-1"]
-type = "environment/lock-music:player"
+type = "pablos123/lock-music:player"
 output = "eDP-1"
 cx = 960.0
 cy = 820.0
@@ -150,7 +150,7 @@ show_keyboard_layout = false
 center_password_text = true
 
 [lockscreen_widgets.widget."lockscreen-media@HDMI-A-1"]
-type = "environment/lock-music:player"
+type = "pablos123/lock-music:player"
 output = "HDMI-A-1"
 cx = 960.0
 cy = 820.0

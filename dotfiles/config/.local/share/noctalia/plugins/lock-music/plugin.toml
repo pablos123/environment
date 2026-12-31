@@ -1,8 +1,8 @@
-id = "environment/lock-music"
+id = "pablos123/lock-music"
 name = "Lock screen music"
 version = "1.0.0"
 plugin_api = 51
-author = "environment"
+author = "Pablo Saavedra (https://github.com/pablos123)"
 description = "Shows the current song centered under its cover."
 
 [[desktop_widget]]

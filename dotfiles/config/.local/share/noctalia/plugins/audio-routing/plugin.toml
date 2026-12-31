@@ -1,8 +1,8 @@
-id = "environment/audio-routing"
+id = "pablos123/audio-routing"
 name = "Audio profiles"
 version = "2.0.0"
 plugin_api = 51
-author = "environment"
+author = "Pablo Saavedra (https://github.com/pablos123)"
 description = "Change the profile of each sound card and route applications from the Control Center."
 
 [[panel]]
