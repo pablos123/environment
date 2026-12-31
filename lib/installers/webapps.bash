@@ -9,6 +9,7 @@ require_commands chmod
 
 declare -rA WEB_APPS=(
     ["whatsapp"]="https://web.whatsapp.com/"
+    ["instagram"]="https://instagram.com/"
     ["discord"]="https://discord.com/channels/@me"
     ["telegram"]="https://web.telegram.org/a/"
     ["spotify"]="https://open.spotify.com/"
